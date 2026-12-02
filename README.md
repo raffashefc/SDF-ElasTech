@@ -35,7 +35,7 @@ SDF-ElasTech/
 | Camila Morena |  |
 | Jamily |  |
 | Maria Douracy |  |
-| Maria Eduarda |  |
+| Maria Eduarda Paulino |  |
 | Pâmela |  |
 | Rafaela |  |
 
