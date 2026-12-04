@@ -51,7 +51,15 @@ _(descrição da Parte 3)_
 ### Parte 4 — Comparar modelos e validar a escolha
 **Responsável:** Pâmela Raiane
 
-_(descrição da Parte 4)_
+Foi realizada uma validação cruzada estratificada (*StratifiedKFold*) com 5 divisões para comparar os modelos Árvore de Decisão (*Decision Tree*) e Floresta Aleatória (*Random Forest*), utilizando as métricas de precisão (*Precision*) e revocação (*Recall*).
+
+A Random Forest apresentou o melhor desempenho, alcançando **98,18% de precisão e 88,55% de recall**, enquanto a Árvore de Decisão obteve **88,55% de precisão e 86,55% de recall**.
+
+Também foi avaliada a contribuição da variável criada pela equipe, `valor_redondo`. Com essa variável, a Árvore de Decisão alcançou 88,55% de precisão e 86,55% de recall. Sem ela, os resultados foram de 83,38% de precisão e 84,55% de recall, demonstrando uma contribuição positiva para a identificação de fraudes.
+
+Por fim, foram analisados os custos dos erros de classificação no contexto bancário. Deixar uma fraude passar representa um risco financeiro significativo, enquanto os falsos positivos podem ocasionar bloqueios indevidos de clientes que realizaram transações legítimas. Por esse motivo, o recall recebeu maior prioridade na decisão, sem desconsiderar a importância da precisão.
+
+Com base nos resultados, a **Random Forest foi escolhida como modelo oficial**, por apresentar o melhor desempenho nas duas métricas avaliadas.
 
 ### Parte 5 — Salvar o modelo e criar a função de previsão
 **Responsável:** Rafaela Freitas
@@ -63,7 +71,41 @@ Foi criada a função `prever(transacao: dict) -> dict`, que recebe uma transaç
 Nos testes, uma transação com cara de golpe (PIX de R$ 3.000 para um destinatário novo, com conta criada há 2 dias) foi marcada como **suspeita, com 88% de probabilidade**. Uma compra comum no mercado, para um destinatário conhecido, ficou com **0%**. Esses arquivos e a função são a base para integrar o modelo ao sistema do Projeto Final.
 
 ### Desafios bônus
-_(descrição dos testes de limiar e dos modelos adicionais)_
+
+### Bônus — Nível 1: Análise de diferentes limiares de decisão
+
+Foi utilizado o método `predict_proba()` para avaliar como diferentes limiares de decisão influenciam a classificação das transações como suspeitas de fraude.
+
+Foram testados os limiares de **0.5, 0.3 e 0.1**, comparando a quantidade de falsos negativos (FN), falsos positivos (FP) e verdadeiros positivos (TP).
+
+| Limiar | Falsos negativos (FN) | Falsos positivos (FP) | Verdadeiros positivos (TP) |
+|---|---:|---:|---:|
+| 0.5 | 1 | 3 | 15 |
+| 0.3 | 1 | 5 | 15 |
+| 0.1 | 1 | 21 | 15 |
+
+A redução do limiar não aumentou a quantidade de fraudes identificadas nesse conjunto de teste. Em contrapartida, elevou o número de falsos positivos, aumentando o risco de sinalizar transações legítimas como suspeitas.
+
+Diante dos resultados, o limiar **0.5 foi mantido**, pois apresentou o melhor equilíbrio entre a identificação de fraudes e a quantidade de alertas incorretos nesse conjunto de teste.
+
+### Bônus — Nível 2: Comparação com outros algoritmos
+
+Foram avaliados dois modelos adicionais para verificar se apresentariam desempenho superior ao modelo escolhido na etapa anterior:
+
+- **Regressão Logística (*Logistic Regression*):** implementada com `StandardScaler()` e `LogisticRegression()`.
+- **Random Forest com balanceamento:** utilizando `class_weight="balanced"` para atribuir maior peso à classe minoritária (fraudes).
+
+Os modelos foram avaliados utilizando a mesma validação cruzada estratificada com 5 divisões (*StratifiedKFold*), considerando precisão (*Precision*) e revocação (*Recall*).
+
+| Modelo | Precisão (Precision) | Revocação (Recall) |
+|---|---:|---:|
+| Random Forest original | **98,18%** | **88,55%** |
+| Random Forest balanceada | 96,36% | 75,09% |
+| Regressão Logística | 89,33% | 40,55% |
+
+Os resultados demonstraram que nenhum dos modelos adicionais superou a Random Forest original nas duas métricas avaliadas.
+
+Portanto, a **Random Forest original foi mantida como modelo oficial**, apresentando o melhor equilíbrio entre a identificação de fraudes e a confiabilidade dos alertas gerados.
 
 ## Tecnologias
 Python · pandas · NumPy · Matplotlib · seaborn · scikit-learn · joblib
