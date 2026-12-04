@@ -50,7 +50,31 @@ Os tratamentos foram organizados na função `limpar(df)`, permitindo executar a
 ### Parte 2 — Análise exploratória
 **Responsável:** Maria Eduarda Paulino
 
-_(descrição da Parte 2)_
+Depois que a Camila concluiu a limpeza da base, usei Python e pandas no Google Colab para entender como as fraudes apareciam nas transações simuladas do Banco Elas. Antes de treinar qualquer modelo, eu queria responder duas perguntas: **quão frequentes eram as fraudes e o que diferenciava essas operações das transações legítimas?**
+
+#### 1. Distribuição das transações
+
+Comecei pela coluna `suspeita`, que indica se a transação foi classificada na base como legítima (`0`) ou fraudulenta (`1`). Das **1.281 transações** após a limpeza, **1.229 eram legítimas** e **52 eram fraudes**, o equivalente a **4,06% da base**.
+
+Essa diferença mostrou que os dados estavam desbalanceados: havia muito mais transações legítimas do que fraudulentas. Se um modelo dissesse que todas as transações eram legítimas, acertaria **95,94% dos registros**, mas deixaria passar **todas as 52 fraudes**. Por isso, a acurácia sozinha não seria suficiente para avaliar se o modelo cumpria seu objetivo.
+
+#### 2. Comparação por tipo, modalidade e valor
+
+Organizei os resultados em tabelas e gráficos para comparar os grupos. Em vez de olhar só para o número de fraudes, calculei a **taxa de fraude dentro de cada grupo**: dividi o número de fraudes pelo total de transações daquele grupo. Isso evita concluir que uma modalidade tem mais risco só porque é mais usada.
+
+- **Tipo de transação:** 6,27% das transferências eram fraudulentas.
+- **Modalidade:** entre as operações via Pix, 6,98% eram fraudulentas. Esse percentual usa como base apenas as operações via Pix, não o total de transações.
+- **Valor:** a mediana das transações fraudulentas foi de **R$ 1.000,00**, contra **R$ 225,86** nas legítimas. Usei a mediana para comparar valores típicos sem deixar que poucas transações muito altas distorcessem a leitura.
+
+#### 3. Destinatários novos e conhecidos
+
+Nas transferências, comparei as operações usando a coluna `destino_novo`, que indica se a cliente já tinha enviado dinheiro para aquele destinatário. A taxa de fraude foi de **23,90% para destinatários novos** e de **0,33% para destinatários conhecidos**. Das **51 fraudes em transferências**, **49** tiveram como destino um destinatário novo.
+
+Esse foi um dos sinais que mais se destacaram na análise. Isso não significa que toda transferência para um destinatário novo seja fraude: mesmo nesse grupo, a maioria das operações era legítima. O que os dados mostram é que, **nessa base simulada**, a fraude foi mais frequente quando o destinatário era novo.
+
+#### Como essa análise ajudou o projeto
+
+Minha etapa ajudou a equipe a entender por que o modelo precisava ser avaliado pela capacidade de detectar fraudes, e não apenas pelo percentual geral de acertos. Também levantou uma pergunta para a próxima etapa: **o risco observado aumentava quando o destinatário era novo e a conta era recente ou o valor era múltiplo de R$ 500?** A Maria Douracy investigou essas combinações na Parte 2.2.
 
 ### Parte 2.2 — Hipóteses e criação da coluna `valor_redondo`
 **Responsável:** Maria Douracy
