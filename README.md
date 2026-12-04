@@ -31,7 +31,21 @@ SDF-ElasTech/
 ### Parte 1 — Limpar a casa
 **Responsável:** Camila Morena
 
-_(descrição da Parte 1)_
+Nesta etapa, foi realizada a limpeza e preparação da base de transações bancárias, com o objetivo de garantir a qualidade dos dados para as próximas fases do projeto.
+
+A base inicial continha **1.300 registros e 15 colunas**. Foram utilizadas funções do Pandas, como `info()`, `describe()`, `isna().sum()` e `duplicated()`, para identificar inconsistências.
+
+**Tratamentos realizados:**
+- **Idades inválidas:** 3 idades acima de 100 anos foram substituídas pela mediana (`41`).
+- **Valores negativos:** 2 transações com valores negativos foram removidas.
+- **Dados ausentes:** 9 registros sem `valor` foram removidos e 9 categorias ausentes foram preenchidas com `nao_informada`.
+- **Duplicatas:** 8 registros duplicados foram removidos.
+- **Padronização:** os valores da coluna `tipo_transacao` foram uniformizados.
+- **Contas de destino:** os dados ausentes foram preservados quando não se aplicavam a depósitos e saques. A coluna `idade_conta_destino_dias` recebeu o valor `-1` nesses casos.
+
+Os tratamentos foram organizados na função `limpar(df)`, permitindo executar a limpeza de forma padronizada.
+
+**Resultado:** a base final ficou com **1.281 registros e 15 colunas**, preparada para as próximas etapas de análise exploratória e treinamento dos modelos de detecção de fraudes.
 
 ### Parte 2 — Análise exploratória
 **Responsável:** Maria Eduarda Paulino
