@@ -56,6 +56,47 @@ Usei tabelas e gráficos para comparar a **taxa de fraude dentro de cada grupo**
 
 O histórico do destinatário foi um dos sinais que mais se destacaram: entre as transferências, a taxa de fraude foi de **23,90% para destinatários novos**, contra **0,33% para os conhecidos**. Isso não significa que enviar dinheiro para um destinatário novo seja fraude, mas mostrou que, nessa base, valia a pena investigar esse sinal junto com a idade da conta de destino e os valores múltiplos de R$ 500 na etapa seguinte.
 
+### Parte 2.2 — Investigação de hipóteses e engenharia de atributos
+**Responsável:** Maria Douracy Freire Carneiro
+
+Em continuação à análise exploratória, foram investigadas quais características das transações poderiam estar associadas às fraudes, buscando identificar padrões que contribuíssem para o treinamento dos modelos.
+
+Inicialmente, foi criada a variável binária `valor_redondo`, que recebe `1` quando o valor da transação é múltiplo de R$ 500 e `0` nos demais casos. A partir dessa nova característica, foram investigadas quatro hipóteses utilizando o `groupby()` do Pandas, tabelas comparativas e visualizações gráficas.
+
+**Principais resultados da investigação:**
+
+| Característica analisada | Transações | Fraudes | Taxa de fraude |
+|---|---:|---:|---:|
+| Valores não redondos | 1.255 | 40 | 3,19% |
+| Valores redondos | 26 | 12 | 46,15% |
+| Valores redondos para novos destinatários | 15 | 12 | 80,00% |
+| Valores redondos via Pix | 20 | 9 | 45,00% |
+| Valores redondos via TED | 6 | 3 | 50,00% |
+| Transferências para contas de até 7 dias | 36 | 36 | 100,00% |
+
+Embora os valores redondos apresentassem uma taxa de fraude aproximadamente 11 vezes superior à taxa geral da base (4,06%), essa característica isolada abrangia apenas 12 das 52 fraudes existentes.
+
+A investigação revelou um segundo comportamento relevante: todas as 36 transferências para contas criadas há até sete dias eram fraudulentas, e nenhuma delas possuía valores redondos.
+
+**Padrão do golpe identificado:**
+
+- Transferências com valores múltiplos de R$ 500 para novos destinatários; **ou**
+- Transferências para contas de destino criadas há até sete dias.
+
+A combinação desses dois padrões apresentou os seguintes resultados:
+
+| Indicador | Resultado |
+|---|---:|
+| Transações sinalizadas | 51 |
+| Fraudes identificadas | 48 |
+| Transações legítimas sinalizadas | 3 |
+| Fraudes não identificadas | 4 |
+| Taxa de fraude entre as transações sinalizadas | **94,12%** |
+| Cobertura das fraudes existentes | **92,31%** |
+
+Esses resultados demonstraram a importância de analisar características complementares, em vez de considerar apenas uma variável isoladamente. Entretanto, representam evidências da base investigada, não métricas de desempenho de um modelo validado em dados independentes.
+
+Por fim, foi disponibilizada a base `df_modelagem`, contendo **1.281 registros e 16 colunas**, com a inclusão da variável `valor_redondo` e a preservação dos dados originais. Foram implementadas verificações automáticas de integridade, permitindo que os modelos fossem posteriormente comparados com e sem a nova variável.
 
 ### Parte 3 — Treinar e avaliar o primeiro modelo
 **Responsável:** Jamily
