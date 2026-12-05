@@ -98,10 +98,62 @@ Esses resultados demonstraram a importância de analisar características comple
 
 Por fim, foi disponibilizada a base `df_modelagem`, contendo **1.281 registros e 16 colunas**, com a inclusão da variável `valor_redondo` e a preservação dos dados originais. Foram implementadas verificações automáticas de integridade, permitindo que os modelos fossem posteriormente comparados com e sem a nova variável.
 
-### Parte 3 — Treinar e avaliar o primeiro modelo
-**Responsável:** Jamily
+## Parte 3 — Treinar e avaliar o primeiro modelo
 
-_(descrição da Parte 3)_
+**Responsável:** Jamily Alves
+
+### Objetivo
+Preparar os dados para o treinamento, desenvolver um primeiro modelo de classificação de transações suspeitas e avaliar sua capacidade de identificar possíveis fraudes no Banco Elas.
+
+### Preparação dos dados
+Foi utilizada a base `df_modelagem`, contendo 1.281 registros e 16 colunas, incluindo a variável `valor_redondo`, criada na etapa anterior.
+
+A variável-alvo definida foi `suspeita`, sendo:
+- `0`: transação normal;
+- `1`: transação suspeita.
+
+As variáveis identificadoras e a data original foram removidas das características utilizadas no treinamento. As variáveis categóricas foram convertidas em valores numéricos utilizando `pd.get_dummies()`.
+
+Ao final da preparação, foram obtidas 27 características numéricas, sem valores ausentes em `X`.
+
+### Treinamento dos modelos
+Foram utilizados dois modelos:
+
+- **DummyClassifier:** modelo de referência, utilizado para estabelecer uma comparação inicial.
+- **DecisionTreeClassifier:** árvore de decisão utilizada para identificar padrões relacionados às transações fraudulentas.
+
+A base foi dividida em 70% para treinamento e 30% para teste, utilizando estratificação (`stratify=y`) e `random_state=42`.
+
+### Avaliação dos resultados
+Os modelos foram avaliados por meio de acurácia, precisão, recall, F1-score e matriz de confusão.
+
+Os resultados obtidos foram:
+
+| Métrica | DummyClassifier | Árvore de Decisão |
+|---|---:|---:|
+| Acurácia | 95,84% | 99,22% |
+| Precisão (fraude) | 0% | 88% |
+| Recall (fraude) | 0% | 93,75% |
+
+### Análise dos erros
+A árvore de decisão identificou corretamente 15 das 16 fraudes presentes no conjunto de teste.
+
+Foram registrados:
+- 15 verdadeiros positivos: fraudes identificadas corretamente.
+- 1 falso negativo: fraude não identificada.
+- 2 falsos positivos: transações normais classificadas como suspeitas.
+- 367 verdadeiros negativos: transações normais identificadas corretamente.
+
+A análise demonstrou que o DummyClassifier, apesar de apresentar uma acurácia de 95,84%, não conseguiu identificar nenhuma fraude. Isso evidencia que a acurácia isoladamente não é suficiente para avaliar modelos em bases desbalanceadas.
+
+### Conclusão
+A Árvore de Decisão apresentou resultados superiores ao modelo de referência, conseguindo identificar a maioria das transações fraudulentas.
+
+Também foi observado que a variável `valor_redondo` contribuiu para as decisões do modelo, sendo a segunda característica mais importante, com aproximadamente 27% de importância.
+
+Como limitação, o conjunto de teste continha apenas 16 fraudes, tornando os resultados sensíveis a pequenas variações na divisão dos dados.
+
+Por isso, na Parte 4, os modelos foram submetidos à validação cruzada para uma comparação mais consistente e escolha do modelo mais adequado.
 
 ### Parte 4 — Comparar modelos e validar a escolha
 **Responsável:** Pâmela Raiane
